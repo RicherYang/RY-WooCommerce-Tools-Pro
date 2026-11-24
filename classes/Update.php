@@ -100,8 +100,8 @@ final class Update
             }
         }
 
-        if (version_compare($now_version, '2026.11.16', '<')) {
-            Main::update_option('version', '2026.11.16', true);
+        if (version_compare($now_version, '2026.11.24', '<')) {
+            Main::update_option('version', '2026.11.24', true);
         }
     }
 }

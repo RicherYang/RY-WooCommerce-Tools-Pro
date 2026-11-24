@@ -31,22 +31,6 @@ final class RY_WTP_WC_Admin_Order
 
     public function show_payment_info($html, $order)
     {
-        $payment_method = $order->get_payment_method();
-        if (str_starts_with($payment_method, 'ry_ecpay_')) {
-            $html = $this->add_html($html, $order);
-        }
-        if (str_starts_with($payment_method, 'ry_newebpay_')) {
-            $html = $this->add_html($html, $order);
-        }
-        if (str_starts_with($payment_method, 'ry_payuni_')) {
-            $html = $this->add_html($html, $order);
-        }
-
-        return $html;
-    }
-
-    protected function add_html($html, $order)
-    {
         add_action('admin_footer', [$this, 'payment_info_template']);
 
         if (empty($html)) {

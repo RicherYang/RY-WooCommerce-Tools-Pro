@@ -457,6 +457,30 @@ function rywtp_payuni_CloseStatus_name(string $info): string
     return $names[$info] ?? $info;
 }
 
+function rywtp_smilepay_PaymentType_name(string $info): string
+{
+    static $names = [
+        'A' => '刷卡',
+        'B' => '虛擬帳號',
+        'C' => '超商代收',
+        'E' => '7-11 ibon',
+        'F' => 'FamiPort',
+        'D' => 'CVS代碼繳費',
+        'L' => 'LifeET',
+        'O' => '黑貓貨到收現',
+        'P' => '黑貓宅配',
+        'Q' => '黑貓逆物流',
+        'T' => 'C2C取貨付款',
+        'U' => 'C2C純取貨',
+        'V' => 'B2C取貨付款',
+        'W' => 'B2C純取貨',
+        'R' => 'C2B客付',
+        'S' => 'C2B場附',
+    ];
+
+    return $names[$info] ?? $info;
+}
+
 function rywtp_multiselect($field)
 {
     $field = wp_parse_args($field, [
