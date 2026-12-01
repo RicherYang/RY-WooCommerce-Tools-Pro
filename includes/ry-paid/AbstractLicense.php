@@ -1,10 +1,10 @@
 <?php
 
-namespace RY\Paid\V20261107;
+namespace RY\Paid\V20261201;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\Logs;
+use RY\General\V20261201\Logs;
 
 abstract class AbstractLicense
 {

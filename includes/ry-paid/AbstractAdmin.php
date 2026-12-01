@@ -1,11 +1,11 @@
 <?php
 
-namespace RY\Paid\V20261107;
+namespace RY\Paid\V20261201;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\AbstractAdmin as GeneralAbstractAdmin;
-use RY\Paid\V20261107\Page\License as PageLicense;
+use RY\General\V20261201\AbstractAdmin as GeneralAbstractAdmin;
+use RY\Paid\V20261201\Page\License as PageLicense;
 
 abstract class AbstractAdmin extends GeneralAbstractAdmin
 {

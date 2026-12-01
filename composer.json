@@ -1,13 +1,13 @@
 {
     "name": "ry/woocommerce-tools-pro",
-    "version": "2026.11.16",
+    "version": "2026.12.1",
     "require": {
         "woocommerce/action-scheduler": "^4.0"
     },
     "autoload": {
         "psr-4": {
-            "RY\\General\\V20261116\\": "includes/ry-general",
-            "RY\\Paid\\V20261107\\": "includes/ry-paid",
+            "RY\\General\\V20261201\\": "includes/ry-general",
+            "RY\\Paid\\V20261201\\": "includes/ry-paid",
             "RY\\WooCommerce\\Pro\\": "classes",
             "RY\\WooCommerce\\Pro\\Admin\\": "admin"
         }

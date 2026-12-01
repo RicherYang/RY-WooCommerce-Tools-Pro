@@ -1,10 +1,10 @@
 <?php
 
-namespace RY\Paid\V20261107;
+namespace RY\Paid\V20261201;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\AbstractLinkServer as GeneralAbstractLinkServer;
+use RY\General\V20261201\AbstractLinkServer as GeneralAbstractLinkServer;
 
 abstract class AbstractLinkServer extends GeneralAbstractLinkServer
 {
@@ -73,5 +73,28 @@ abstract class AbstractLinkServer extends GeneralAbstractLinkServer
         ]);
 
         return $this->decode_response($response);
+    }
+
+    private function decode_response($response = [])
+    {
+        if (is_wp_error($response)) {
+            return $response->get_error_message();
+        }
+
+        if (wp_remote_retrieve_response_code($response) != 200) {
+            return 'Http code ' . wp_remote_retrieve_response_code($response);
+        }
+
+        $data = wp_remote_retrieve_body($response);
+        if (empty($data)) {
+            return 'Empty response';
+        }
+
+        $data = json_decode($data, true);
+        if (empty($data)) {
+            return 'Decode error';
+        }
+
+        return $data;
     }
 }

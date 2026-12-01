@@ -4,7 +4,7 @@ namespace RY\WooCommerce\Pro;
 
 defined('ABSPATH') or exit;
 
-use RY\Paid\V20261107\AbstractLicense;
+use RY\Paid\V20261201\AbstractLicense;
 
 final class License extends AbstractLicense
 {
@@ -37,7 +37,7 @@ final class License extends AbstractLicense
         $version_info = Main::get_transient('version_info');
         if (empty($version_info)) {
             $version_info = LinkServer::instance()->check_version();
-            if ($version_info) {
+            if (is_array($version_info)) {
                 Main::set_transient('version_info', $version_info, HOUR_IN_SECONDS);
             }
         }
@@ -47,11 +47,15 @@ final class License extends AbstractLicense
 
     public function check_expire(): void
     {
-        $json = LinkServer::instance()->expire_data();
-        if (is_array($json) && isset($json['data'])) {
-            $this->set_license_data($json['data']);
-            Main::delete_transient('expire_link_error');
-        } elseif (false === $json) {
+        $expire_data = LinkServer::instance()->expire_data();
+        if (is_array($expire_data)) {
+            if (!empty($expire_data['data'])) {
+                $this->set_license_data($expire_data['data']);
+                Main::delete_transient('expire_link_error');
+            } else {
+                $this->delete_license();
+            }
+        } else {
             $link_error = (int) Main::get_transient('expire_link_error');
             if ($link_error > 3) {
                 $this->delete_license();
@@ -62,8 +66,6 @@ final class License extends AbstractLicense
                 $link_error += 1;
                 Main::set_transient('expire_link_error', $link_error);
             }
-        } else {
-            $this->delete_license();
         }
     }
 }

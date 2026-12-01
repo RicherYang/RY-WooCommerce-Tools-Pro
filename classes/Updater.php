@@ -32,7 +32,8 @@ final class Updater
             return $update;
         }
 
-        return LinkServer::instance()->check_version();
+        $version_info = LinkServer::instance()->check_version();
+        return is_array($version_info) ? $version_info : false;
     }
 
     public function check_basic_plugin($updates)
@@ -61,7 +62,7 @@ final class Updater
         }
 
         $response = LinkServer::instance()->get_info();
-        if (!empty($response)) {
+        if (is_array($response)) {
             return (object) $response;
         }
 

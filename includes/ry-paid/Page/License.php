@@ -1,13 +1,13 @@
 <?php
 
-namespace RY\Paid\V20261107\Page;
+namespace RY\Paid\V20261201\Page;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\AbstractAdminPage;
-use RY\General\V20261116\Logs;
-use RY\General\V20261116\Utils;
-use RY\Paid\V20261107\AbstractLicense;
+use RY\General\V20261201\AbstractAdminPage;
+use RY\General\V20261201\Logs;
+use RY\General\V20261201\Utils;
+use RY\Paid\V20261201\AbstractLicense;
 
 final class License extends AbstractAdminPage
 {
@@ -118,21 +118,16 @@ final class License extends AbstractAdminPage
             $license['license']->delete_license();
             $license['license']->set_license_key($key);
             if ($key !== '') {
-                $json = $license['license']->activate_key();
-
-                if (false === $json) {
-                    $this->add_notice('error', $license['name'] . ': 無法與授權伺服器連線。');
-                } else {
-                    if (is_array($json)) {
-                        if (empty($json['data'])) {
-                            $this->add_notice('error', $license['name'] . ': 授權驗證失敗 ( ' . $error_msg[$json['error']] . ' )。');
-                        } else {
-                            $license['license']->set_license_data($json['data']);
-                            $this->add_notice('success', $license['name'] . ': 授權驗證成功。');
-                        }
+                $activate_status = $license['license']->activate_key();
+                if (is_array($activate_status)) {
+                    if (empty($activate_status['data'])) {
+                        $this->add_notice('error', $license['name'] . ': 授權驗證失敗 ( ' . $error_msg[$activate_status['error']] . ' )。');
                     } else {
-                        $this->add_notice('error', $license['name'] . ': 與授權伺服器連線失敗。');
+                        $license['license']->set_license_data($activate_status['data']);
+                        $this->add_notice('success', $license['name'] . ': 授權驗證成功。');
                     }
+                } else {
+                    $this->add_notice('error', $license['name'] . ': 與授權伺服器連線失敗。 (' . $activate_status . ')');
                 }
             }
         }

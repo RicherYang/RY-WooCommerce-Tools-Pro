@@ -4,7 +4,7 @@ namespace RY\WooCommerce\Pro;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\AbstractBasic;
+use RY\General\V20261201\AbstractBasic;
 use RY\WooCommerce\Main as WT_Main;
 use RY\WooCommerce\Pro\Admin\Admin;
 
@@ -14,7 +14,7 @@ final class Main extends AbstractBasic
 
     public const PLUGIN_NAME = 'RY Tools (Pro) for WooCommerce';
 
-    public const MIN_TOOLS_VERSION = '2026.11.24';
+    public const MIN_TOOLS_VERSION = '2026.12.1';
 
     private static ?self $_instance = null;
 
